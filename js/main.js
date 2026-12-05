@@ -2,6 +2,34 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  // Light / dark toggle with a circular reveal from the button
+  const toggle = document.querySelector(".theme-toggle");
+  const root = document.documentElement;
+  const label = () => toggle.setAttribute("aria-label", `Switch to ${root.dataset.theme === "light" ? "dark" : "light"} mode`);
+  label();
+  toggle.addEventListener("click", e => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    const apply = () => {
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (err) {}
+      label();
+    };
+    if (!document.startViewTransition || reduce) {
+      root.classList.add("theme-fade");
+      apply();
+      setTimeout(() => root.classList.remove("theme-fade"), 450);
+      return;
+    }
+    const x = e.clientX || innerWidth / 2, y = e.clientY || 40;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    });
+  });
+
   // Typewriter
   const typed = document.querySelector(".typed");
   const words = JSON.parse(typed.dataset.words);

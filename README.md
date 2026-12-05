@@ -1,0 +1,45 @@
+# adisnabawi.github.io
+
+Personal resume site of **Adis Nabawi Bin Azizan**: Software Engineering Team Leader and Database Specialist.
+
+**Live:** https://adisnabawi.github.io
+
+## Features
+
+- Interactive 3D hero built with [Three.js](https://threejs.org): drag to spin the scene and click the orbs to collect skills
+- Built-in game: XP, levels, achievements, toasts and confetti, with progress saved in the browser
+- Light and dark mode that follows the system setting, with a circular reveal when switching
+- Scroll animations: progress bar, section reveals, count-up stats and a timeline that fills as you scroll
+- **Download PDF** button that prints a clean one-column resume
+- Responsive layout that respects `prefers-reduced-motion`
+
+## Structure
+
+```
+index.html       Page content
+css/style.css    Styles, themes and print layout
+js/theme.js      Applies the saved or system theme before first paint
+js/main.js       Scroll effects, typewriter, theme toggle, hover effects
+js/game.js       XP, levels, achievements and confetti
+js/scene.js      Three.js hero scene (ES module, loaded from jsDelivr)
+```
+
+No build step and no dependencies to install. Three.js is loaded from a CDN through an import map.
+
+## Run locally
+
+Open `index.html` through any static server (ES modules don't load from `file://`):
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Updating the resume
+
+All content lives in `index.html`, grouped by section (`#about`, `#experience`, `#projects`, `#skills`, `#certs`, `#education`, `#contact`). Edit the text there and push to `master`. GitHub Pages deploys it automatically.
+
+## Contact
+
+- Email: adisazizan@gmail.com
+- LinkedIn: [linkedin.com/in/adisazizan](https://www.linkedin.com/in/adisazizan)

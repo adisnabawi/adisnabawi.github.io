@@ -148,7 +148,9 @@ function init() {
     if (!w || !h) return;
     renderer.setSize(w, h);
     camera.aspect = w / h;
-    camera.position.z = w / h < 1.1 ? 12.5 : 10;
+    const wide = w / h >= 1.1;
+    camera.position.z = wide ? 12.5 : 13.5;
+    world.position.x = wide ? 0.8 : 0;
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(host);

@@ -369,7 +369,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 50px
 .hero-3d {
   position: absolute; z-index: 0; top: 0; bottom: 0;
   right: min(-24px, calc((1040px - 100vw) / 2 - 24px));
-  width: min(62vw, 880px);
+  width: min(54vw, 800px);
   animation: fadeIn 1.6s .3s both;
 }
 .hero-3d canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; outline: none; }

@@ -39,6 +39,8 @@ python3 -m http.server 8000
 
 All content lives in `index.html`, grouped by section (`#about`, `#experience`, `#projects`, `#skills`, `#certs`, `#education`, `#contact`). Edit the text there and push to `master`. GitHub Pages deploys it automatically.
 
+When you change a CSS or JS file, bump the `?v=` number on its `<link>`/`<script>` tag in `index.html` so browsers don't serve a cached copy.
+
 ## Contact
 
 - Email: adisazizan@gmail.com

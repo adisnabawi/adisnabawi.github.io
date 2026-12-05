@@ -73,6 +73,7 @@
   const fill = document.querySelector(".timeline .fill");
   const links = [...document.querySelectorAll("nav a")];
   const sections = links.map(a => document.querySelector(a.getAttribute("href")));
+  let lastActive = -1;
   const onScroll = () => {
     const h = document.documentElement;
     bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`;
@@ -81,7 +82,15 @@
     fill.style.height = `calc(${p * 100}% - 12px)`;
     let current = 0;
     sections.forEach((s, idx) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = idx; });
-    links.forEach((a, idx) => a.classList.toggle("active", idx === current));
+    if (current !== lastActive) {
+      lastActive = current;
+      links.forEach((a, idx) => a.classList.toggle("active", idx === current));
+      // Keep the active link visible when the nav scrolls sideways on phones
+      const nav = links[current].parentElement;
+      if (nav.scrollWidth > nav.clientWidth) {
+        nav.scrollTo({ left: links[current].offsetLeft - nav.clientWidth / 2 + links[current].offsetWidth / 2, behavior: reduce ? "auto" : "smooth" });
+      }
+    }
   };
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();

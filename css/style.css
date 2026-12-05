@@ -17,7 +17,7 @@
   --ali: #ffa94d;
   color-scheme: dark;
   --text: #e8eaf2;
-  --muted: #8b90a5;
+  --muted: #9aa0b6;
   --accent: #7cf7c4;
   --accent-2: #7aa2ff;
   --accent-3: #c792ff;
@@ -90,6 +90,7 @@ nav a {
 nav a:hover { color: var(--text); }
 nav a.active { color: var(--on-accent); background: var(--accent); }
 @keyframes dropIn { from { opacity: 0; transform: translate(-50%, -30px); } }
+@keyframes dropInMobile { from { opacity: 0; transform: translateY(-30px); } }
 
 /* ---------- Layout ---------- */
 main { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
@@ -468,14 +469,60 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 50px
   .hero-3d { position: relative; right: auto; width: auto; height: 360px; margin: 18px -24px 0; }
   .hero-hint { bottom: 4%; left: 50%; transform: translateX(-50%); }
   .hero-hint.done { transform: translate(-50%, 10px); }
+
+  /* Nav: full width, swipeable, theme toggle pinned on the right */
+  nav {
+    left: 12px; right: 12px; top: 12px; transform: none;
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    animation-name: dropInMobile;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { padding: 8px 12px; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
+  .theme-toggle { position: sticky; right: 0; flex-shrink: 0; margin-left: auto; background: var(--bg-2); box-shadow: -10px 0 12px -4px var(--bg-2); }
+
+  /* Calmer background so body text keeps its contrast on small screens */
+  .blob { filter: blur(70px); }
+  .blob.b1 { width: 320px; height: 320px; }
+  .blob.b2 { width: 300px; height: 300px; }
+  .blob.b3 { width: 280px; height: 280px; }
+  :root { --blob-opacity: .2; }
+  :root[data-theme="light"] { --blob-opacity: .14; }
+
+  /* Game HUD: compact badge, toasts at the top */
   .hud { right: 12px; bottom: 12px; }
-  .hud-info { min-width: 80px; }
+  .hud-main { padding: 6px 12px 6px 6px; gap: 8px; }
+  .hud-info { display: none; }
+  .hud-lvl { width: 34px; height: 34px; }
   .hud-panel { width: calc(100vw - 24px); }
-  .toasts { right: 12px; bottom: 80px; }
-  nav a { padding: 8px 10px; font-size: 12px; }
+  .toasts { top: 70px; bottom: auto; left: 12px; right: 12px; align-items: stretch; }
+  .toast { min-width: 0; max-width: none; transform: translateY(-16px) scale(.97); }
+  footer { padding-bottom: 90px; }
 }
-@media (max-width: 420px) {
-  nav a[href="#contact"] { display: none; }
+
+@media (max-width: 600px) {
+  main { padding: 0 18px; }
+  section { padding-top: 84px; }
+  .hero { min-height: auto; justify-content: flex-start; padding-top: 84px; }
+  .hero h1 { font-size: clamp(40px, 12.5vw, 60px); }
+  .role { font-size: 15px; margin: 22px 0 16px; }
+  .lede { font-size: 16px; }
+  .cta { gap: 10px; margin-top: 26px; }
+  .cta .btn { flex: 1 1 auto; justify-content: center; padding: 12px 16px; }
+  .hero-3d { margin: 10px -18px 0; height: 330px; }
+  .scroll-hint { display: none; }
+  h2 { margin-bottom: 24px; }
+  .card { padding: 20px; }
+  .stat { padding: 16px; }
+  .stat .num { font-size: 28px; }
+  .about p { font-size: 16px; }
+  .timeline { padding-left: 22px; }
+  .entry::after { left: -20px; top: 25px; width: 12px; height: 12px; }
+  .entry h3, .edu h3 { font-size: 17px; }
+  .prow { padding: 16px 20px; }
+  .db-engines { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
+  .db-engines span { font-size: 22px; }
+  .certs { grid-template-columns: 1fr; }
+  .contact { padding: 40px 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

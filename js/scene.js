@@ -151,6 +151,8 @@ function init() {
     const wide = w / h >= 1.1;
     camera.position.z = wide ? 12.5 : 13.5;
     world.position.x = wide ? 0.8 : 0;
+    const k = wide ? 1 : 1.45; // larger labels on narrow screens
+    orbs.forEach(o => { o.label.scale.set(1.4 * k, 0.35 * k, 1); o.label.position.y = 0.48 * k; });
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(host);

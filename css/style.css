@@ -478,7 +478,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 50px
   }
   nav::-webkit-scrollbar { display: none; }
   nav a { padding: 8px 12px; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
-  .theme-toggle { position: sticky; right: 0; flex-shrink: 0; margin-left: auto; background: var(--bg-2); box-shadow: -10px 0 12px -4px var(--bg-2); }
+  .theme-toggle { position: sticky; right: -6px; flex-shrink: 0; margin-left: auto; background: var(--bg-2); border-radius: 999px 0 0 999px; box-shadow: 6px 0 0 var(--bg-2), -12px 0 12px -4px var(--bg-2); }
 
   /* Calmer background so body text keeps its contrast on small screens */
   .blob { filter: blur(70px); }

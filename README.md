@@ -10,7 +10,7 @@ Personal resume site of **Adis Nabawi Bin Azizan**: Software Engineering Team Le
 - Built-in game: XP, levels, achievements, toasts and confetti, with progress saved in the browser
 - Light and dark mode that follows the system setting, with a circular reveal when switching
 - Scroll animations: progress bar, section reveals, count-up stats and a timeline that fills as you scroll
-- **Download PDF** button that prints a clean one-column resume
+- **Download PDF** button that downloads a typeset two-page A4 resume
 - Responsive layout that respects `prefers-reduced-motion`
 
 ## Structure
@@ -18,6 +18,7 @@ Personal resume site of **Adis Nabawi Bin Azizan**: Software Engineering Team Le
 ```
 index.html       Page content
 css/style.css    Styles, themes and print layout
+resume/          PDF resume: source page, build script and the PDF itself
 js/theme.js      Applies the saved or system theme before first paint
 js/main.js       Scroll effects, typewriter, theme toggle, hover effects
 js/game.js       XP, levels, achievements and confetti
@@ -38,6 +39,12 @@ python3 -m http.server 8000
 ## Updating the resume
 
 All content lives in `index.html`, grouped by section (`#about`, `#experience`, `#projects`, `#skills`, `#certs`, `#education`, `#contact`). Edit the text there and push to `master`. GitHub Pages deploys it automatically.
+
+The PDF has its own, more concise source in `resume/index.html`. Update it too, then regenerate the PDF (needs Google Chrome) and commit the result:
+
+```bash
+./resume/build.sh
+```
 
 When you change a CSS or JS file, bump the `?v=` number on its `<link>`/`<script>` tag in `index.html` so browsers don't serve a cached copy.
 

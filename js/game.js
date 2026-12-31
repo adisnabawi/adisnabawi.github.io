@@ -169,7 +169,7 @@
   document.querySelector(".theme-toggle")?.addEventListener("click", () => unlock("theme"));
   document.querySelectorAll(".edu a").forEach(a => a.addEventListener("click", () => unlock("research")));
   document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener("click", () => unlock("contact")));
-  addEventListener("beforeprint", () => unlock("pdf"));
+  document.querySelector("a[download]").addEventListener("click", () => unlock("pdf"));
 
   const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   let pos = 0;

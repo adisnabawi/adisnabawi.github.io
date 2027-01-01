@@ -27,6 +27,8 @@ js/scene.js      Three.js hero scene (ES module, loaded from jsDelivr)
 
 No build step and no dependencies to install. Three.js is loaded from a CDN through an import map.
 
+Security: `index.html` has a Content Security Policy, and the import map pins Three.js with an integrity hash. When upgrading Three.js, update the version in both URLs and in the policy, the `sha384` integrity hash, and the `sha256` hash of the import map in the policy. Any new external script, style, font or image host must be added to the policy too.
+
 ## Run locally
 
 Open `index.html` through any static server (ES modules don't load from `file://`):

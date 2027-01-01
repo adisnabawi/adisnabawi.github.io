@@ -200,11 +200,7 @@ h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.02em
 /* Projects */
 .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .project { display: flex; flex-direction: column; gap: 14px; transform-style: preserve-3d; will-change: transform; }
-.project .icon {
-  width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px;
-  background: linear-gradient(135deg, rgba(124,247,196,.18), rgba(122,162,255,.18));
-  border: 1px solid var(--border);
-}
+.project .icon { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--border); }
 .project h3 { font-size: 22px; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
 .project h3 .arrow { transition: transform .3s; color: var(--muted); font-size: 18px; }
 .project:hover h3 .arrow { transform: translate(4px, -4px); color: var(--accent); }
